@@ -6,6 +6,7 @@ import {
   Server,
   Bot,
   Cloud,
+  Database,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -29,6 +30,7 @@ export interface ProjectDetail {
   techStack: { name: string; role: string }[]
   timeline: string
   role: string
+  githubUrl?: string
 }
 
 export const projectsData: ProjectDetail[] = [
@@ -348,6 +350,50 @@ export const projectsData: ProjectDetail[] = [
     ],
     timeline: 'Jan 2026 — Jun 2026',
     role: '3D Developer & Designer',
+  },
+  {
+    id: 'p9',
+    slug: 'serap',
+    fileNo: 'FILE_09',
+    category: 'DATA & DEVOPS ENGINEERING',
+    title: 'SERAP — Analisis Penyerapan Lulusan SMK',
+    subtitle: 'Berapa lowongan untuk lulusan SMK di kotamu?',
+    year: '2026',
+    status: 'Completed',
+    image: '/images/project9.png',
+    tags: ['Next.js', 'PostgreSQL', 'Neon DB', 'SQL / CSV', 'TypeScript'],
+    icon: Database,
+    color: '#dc2626',
+    description:
+      'Platform analitik berbasis data yang membandingkan jumlah lulusan tiap jurusan SMK dengan jumlah lowongan kerja yang benar-benar tersedia di kabupaten yang sama, didukung database cloud PostgreSQL (Neon DB).',
+    longDescription:
+      'SERAP dibangun untuk menjawab persoalan tingginya Tingkat Pengangguran Terbuka (TPT) lulusan SMK di Indonesia (7,68% berdasarkan BPS Sakernas Mei 2026 — tertinggi dari semua jenjang pendidikan). Aplikasi web Next.js ini memungkinkan calon siswa, sekolah, dan masyarakat mencari sekolah berdasarkan NPSN/kabupaten, memilih jurusan, dan membandingkan jumlah lulusan dengan ketersediaan lowongan kerja secara transparan. Dalam proyek ini, saya berperan sebagai Data & DevOps Engineer yang merancang skema database relasional PostgreSQL (9 tabel ternormalisasi: kabupaten, jurusan, jurusan_alias, skill, skill_alias, sekolah, lulusan, lowongan, dan lowongan_jurusan), mengelola seluruh pipeline dataset lulusan SMK dan lowongan kerja dalam format SQL/CSV, serta menangani manajemen server dan database cloud PostgreSQL pada Neon DB.',
+    features: [
+      'Perbandingan data jumlah lulusan SMK vs lowongan kerja per kabupaten & jurusan',
+      'Pencarian sekolah SMK berbasis NPSN dan wilayah (/cari & /sekolah)',
+      'Eksplorasi & perbandingan peluang kerja antar jurusan (/jurusan & /pilih-jurusan)',
+      'Halaman metodologi transparan untuk sumber data dan kalkulasi (/metodologi)',
+      'Skema PostgreSQL ternormalisasi (9 tabel) dengan mapping alias jurusan & skill',
+      'Pipeline ingestion & seeding dataset skala besar (SQL & CSV)',
+      'Visualisasi data TPT BPS Sakernas & grafik perbandingan interaktif (Recharts)',
+      'Cloud database serverless PostgreSQL dengan Neon DB pada aplikasi Next.js',
+    ],
+    challenges: [
+      'Merancang skema relasional yang mampu memetakan variasi nama jurusan dan skill melalui tabel alias (jurusan_alias & skill_alias)',
+      'Membersihkan, menormalisasi, dan melakukan seeding dataset lulusan SMK serta lowongan kerja dari berbagai sumber (SQL/CSV)',
+      'Mengoptimalkan koneksi dan performa query PostgreSQL cloud (Neon DB) pada lingkungan serverless Next.js',
+    ],
+    techStack: [
+      { name: 'PostgreSQL (Neon DB)', role: 'Cloud serverless relational database' },
+      { name: 'SQL & CSV Pipeline', role: 'Schema design, data cleaning & seeding' },
+      { name: 'Next.js 15', role: 'Full-stack React framework & SSR' },
+      { name: 'TypeScript', role: 'Type-safe query & application logic' },
+      { name: 'Tailwind CSS v4', role: 'Editorial UI & responsive layout' },
+      { name: 'Recharts', role: 'Visualisasi data & grafik interaktif' },
+    ],
+    timeline: 'September 2026',
+    role: 'Data & DevOps Engineer',
+    githubUrl: 'https://github.com/gahzyafgan-bos/SERAP',
   },
 ]
 

@@ -26,7 +26,7 @@ import {
 } from 'lucide-react'
 import { projectsData as sharedProjectsData } from '@/lib/projects-data'
 
-/* ── 8 Real Projects with Custom Titles & User Images ── */
+/* ── 9 Real Projects with Custom Titles & User Images ── */
 const projectsData = sharedProjectsData.map((p) => ({
   id: p.id,
   slug: p.slug,

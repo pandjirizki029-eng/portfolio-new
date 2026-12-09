@@ -83,7 +83,7 @@ export function Hero() {
               { value: '2024', label: 'Perjalanan Dimulai' },
               { value: '2028', label: 'Target Kelulusan' },
               { value: '15+', label: 'Teknologi Dikuasai' },
-              { value: '8+', label: 'Proyek Dikerjakan' },
+              { value: '9+', label: 'Proyek Dikerjakan' },
             ].map((stat) => (
               <div key={stat.label}>
                 <div className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">
