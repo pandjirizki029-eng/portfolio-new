@@ -212,7 +212,7 @@ export function AboutMe() {
             {/* Mini stats row */}
             <div className="mt-8 flex gap-6 border-t border-foreground/10 pt-6">
               {[
-                { target: 9, label: 'Proyek', duration: 1500 },
+                { target: 10, label: 'Proyek', duration: 1500 },
                 { target: 12, label: 'Teknologi', duration: 1500 },
                 { target: 2, label: 'Tahun Coding', duration: 1200 },
               ].map((stat) => (

@@ -7,6 +7,7 @@ import {
   Bot,
   Cloud,
   Database,
+  ShieldCheck,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -30,6 +31,7 @@ export interface ProjectDetail {
   techStack: { name: string; role: string }[]
   timeline: string
   role: string
+  websiteUrl?: string
   githubUrl?: string
 }
 
@@ -394,6 +396,51 @@ export const projectsData: ProjectDetail[] = [
     timeline: 'September 2026',
     role: 'Data & DevOps Engineer',
     githubUrl: 'https://github.com/gahzyafgan-bos/SERAP',
+  },
+  {
+    id: 'p10',
+    slug: 'safetylog',
+    fileNo: 'FILE_10',
+    category: 'CLOUD & DEVOPS ENGINEER',
+    title: 'SafetyLog',
+    subtitle: 'Aplikasi Web PWA Pelaporan K3 & Keandalan Mesin Pabrik',
+    year: '2026',
+    status: 'Active',
+    image: '/images/project10.jpg',
+    tags: ['Laravel', 'React (PWA)', 'PostgreSQL', 'Docker Compose', 'GitHub Actions', 'Caddy', 'Railway'],
+    icon: ShieldCheck,
+    color: '#ea580c',
+    description:
+      'Aplikasi web PWA pelaporan dan tindak lanjut keselamatan kerja (K3) serta keandalan mesin pabrik dengan alur closed-loop 4 peran.',
+    longDescription:
+      'SafetyLog adalah platform web berbasis ponsel (PWA) untuk mencatat kerusakan mesin dan kondisi tidak aman (K3) di pabrik secara cepat lewat pemindaian QR, lalu menindaklanjutinya secara tertutup (Capture → Resolve → Learn → Prevent) melibatkan 4 peran: Pelapor, Supervisor, K3/Verifikator, dan Admin. Sebagai Cloud & DevOps Engineer / Developer, saya menyiapkan infrastruktur monorepo & CI/CD, mengelola deployment produksi beserta backup/rollback database, melakukan security hardening (RBAC & isolasi multi-organisasi), serta membangun fitur QR Code mesin, kompresi & upload foto mobile, notifikasi antrean database, dan konfigurasi PWA.',
+    features: [
+      'Setup struktur monorepo, branch protection, dan pipeline CI otomatis (automated test & linter) di GitHub Actions',
+      'Deployment publik dengan Docker Compose, PostgreSQL, Caddy HTTPS / Railway, serta skrip backup & rollback database',
+      'Security hardening: rate limiting login, security headers, isolasi data multi-organisasi (organization_id), dan verifikasi RBAC',
+      'Fitur QR Code per mesin & halaman cetak siap tempel untuk alur lapor cepat langsung dari HP',
+      'Kompresi & upload foto laporan di sisi mobile dengan pembatasan akses ketat khusus peran Pelapor (HTTP 403 untuk peran lain)',
+      'Sistem notifikasi dalam aplikasi (database queue), penanda label "Terlambat", dan konfigurasi Progressive Web App (PWA)',
+    ],
+    challenges: [
+      'Menjamin isolasi data antar organisasi (multi-tenant via organization_id) dan penegakan RBAC ketat termasuk respon HTTP 403 pada endpoint pelaporan',
+      'Mengoptimalkan unggahan foto dari perangkat mobile di area pabrik dengan koneksi terbatas melalui kompresi gambar di sisi klien',
+      'Merancang deployment produksi yang aman dan mudah dipulihkan dengan Caddy HTTPS, Docker Compose, serta skrip backup & rollback PostgreSQL',
+    ],
+    techStack: [
+      { name: 'Laravel REST API & Sanctum', role: 'Backend API, auth & RBAC' },
+      { name: 'React (Vite) PWA', role: 'Mobile-first PWA frontend' },
+      { name: 'Tailwind CSS', role: 'Responsive industrial UI' },
+      { name: 'PostgreSQL (pg_trgm)', role: 'Relational DB & trigram search' },
+      { name: 'Docker Compose', role: 'Multi-container orchestration' },
+      { name: 'GitHub Actions CI/CD', role: 'Automated test & linting' },
+      { name: 'Caddy', role: 'Reverse proxy & auto HTTPS' },
+      { name: 'Railway', role: 'Cloud deployment & hosting' },
+    ],
+    timeline: 'November 2026',
+    role: 'Cloud & DevOps Engineer',
+    websiteUrl: 'https://safetylog.up.railway.app/',
+    githubUrl: 'https://github.com/Nademmm/SafetyLog.git',
   },
 ]
 
