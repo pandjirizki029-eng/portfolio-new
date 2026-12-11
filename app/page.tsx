@@ -9,13 +9,15 @@ import { Contact } from '@/components/contact'
 import { SiteFooter } from '@/components/site-footer'
 import { PageWrapper } from '@/components/page-wrapper'
 import { ScrollDrift } from '@/components/scroll-drift'
+import { FloatingCubeBackground } from '@/components/floating-cube-bg'
 
 export default function Page() {
   return (
     <PageWrapper>
       <ScrollDrift />
+      <FloatingCubeBackground />
       <div className="sc-grain" aria-hidden="true" />
-      <main className="min-h-screen">
+      <main className="relative z-10 min-h-screen">
         <SiteNav />
         <Hero />
         <AboutMe />
