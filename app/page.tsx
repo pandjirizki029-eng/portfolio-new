@@ -8,10 +8,13 @@ import { Projects, Certificates } from '@/components/projects'
 import { Contact } from '@/components/contact'
 import { SiteFooter } from '@/components/site-footer'
 import { PageWrapper } from '@/components/page-wrapper'
+import { ScrollDrift } from '@/components/scroll-drift'
 
 export default function Page() {
   return (
     <PageWrapper>
+      <ScrollDrift />
+      <div className="sc-grain" aria-hidden="true" />
       <main className="min-h-screen">
         <SiteNav />
         <Hero />

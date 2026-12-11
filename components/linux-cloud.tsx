@@ -25,7 +25,11 @@ export function LinuxCloud() {
   const { ref: headerRef, visible: headerVisible } = useReveal(0.2)
 
   return (
-    <section id="terminal-profile" className="relative border-b border-border overflow-hidden bg-background py-24 md:py-32">
+    <section
+      id="terminal-profile"
+      data-drift-color="#11161a"
+      className="relative border-b border-border overflow-hidden py-24 md:py-32"
+    >
       {/* Background effects */}
       <div className="absolute inset-0 bg-[radial-gradient(var(--border)_1px,transparent_1px)] [background-size:20px_20px] pointer-events-none" />
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-primary/[0.04] blur-[150px] pointer-events-none" />

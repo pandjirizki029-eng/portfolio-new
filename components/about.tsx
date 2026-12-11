@@ -33,7 +33,7 @@ const ribbonItems1 = [
 
 const ribbonItems2 = [
   'Git & GitHub', 'VS Code', 'Figma', 'Linux', 'Vercel',
-  'SMK Telkom Sidoarjo (2024 – 2028)', 'Software Engineering / RPL', 'Web Development',
+  'Docker', 'Nginx', 'Cloudflare', 'Python', 'Redis',
 ]
 
 /* ── Physics body for each skill tag ── */
@@ -433,7 +433,7 @@ function SkillPlayground() {
 
 export function About() {
   return (
-    <section id="about" className="border-b border-border overflow-hidden w-full">
+    <section id="about" data-drift-color="#161419" className="border-b border-border overflow-hidden w-full">
       {/* Upper About Content */}
       <div className="mx-auto max-w-6xl px-6 pt-20 pb-12 md:pt-28 md:pb-16">
         {/* About Bio Header */}

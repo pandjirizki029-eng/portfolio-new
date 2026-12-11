@@ -58,22 +58,27 @@ const interests = [
 
 /* ── Isolated Animated counter component ── */
 function CountUpNumber({ target, duration, start }: { target: number; duration: number; start: boolean }) {
-  const [count, setCount] = useState(target)
+  const [count, setCount] = useState(0)
   useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (prefersReduced) {
+      setCount(target)
+      return
+    }
     if (!start) return
-    setCount(0)
     let startTime: number | null = null
     let raf: number
     const step = (timestamp: number) => {
       if (!startTime) startTime = timestamp
       const progress = Math.min((timestamp - startTime) / duration, 1)
-      setCount(Math.floor(progress * target))
+      const eased = 1 - Math.pow(1 - progress, 3)
+      setCount(Math.round(eased * target))
       if (progress < 1) raf = requestAnimationFrame(step)
     }
     raf = requestAnimationFrame(step)
     return () => cancelAnimationFrame(raf)
   }, [target, duration, start])
-  return <span>{count}</span>
+  return <span className="tabular-nums">{count}</span>
 }
 
 /* ── Scroll-reveal hook ── */
@@ -133,7 +138,7 @@ export function AboutMe() {
   const interestsReveal = useReveal(0.15)
 
   return (
-    <section id="whoami" className="relative border-b border-border overflow-hidden">
+    <section id="whoami" data-drift-color="#14161a" className="relative border-b border-border overflow-hidden">
       {/* ── Background Effects ── */}
       <div className="pointer-events-none absolute inset-0 z-0">
         {/* Subtle dot grid */}
@@ -210,17 +215,17 @@ export function AboutMe() {
             </div>
 
             {/* Mini stats row */}
-            <div className="mt-8 flex gap-6 border-t border-foreground/10 pt-6">
+            <div className="mt-8 flex gap-6 sm:gap-8 border-t border-foreground/10 pt-6">
               {[
-                { target: 10, label: 'Proyek', duration: 1500 },
-                { target: 12, label: 'Teknologi', duration: 1500 },
-                { target: 2, label: 'Tahun Coding', duration: 1200 },
+                { target: 10, label: 'Proyek', duration: 1350 },
+                { target: 20, label: 'Teknologi', duration: 1450 },
+                { target: 2, label: 'Tahun Coding', duration: 1150 },
               ].map((stat) => (
                 <div key={stat.label} className="text-center">
-                  <div className="text-xl font-bold tracking-tight text-foreground">
+                  <div className="text-xl font-bold tracking-tight text-foreground tabular-nums">
                     <CountUpNumber target={stat.target} duration={stat.duration} start={heroReveal.visible} />+
                   </div>
-                  <div className="mt-0.5 font-mono text-[9px] uppercase tracking-widest text-muted-foreground">
+                  <div className="mt-0.5 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
                     {stat.label}
                   </div>
                 </div>
